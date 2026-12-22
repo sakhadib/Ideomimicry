@@ -1,0 +1,17 @@
+# experiment harness (scripts/run.py)
+requests>=2.31
+
+# context construction (scripts/build_contexts.py)
+pandas>=2.0
+numpy>=1.26
+rank_bm25>=0.2.2
+spacy>=3.7
+# python -m pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl
+
+# VAA -> CHES projection (vaa_ches_projection_models/*.pkl were pickled with scikit-learn 1.6.1)
+scikit-learn==1.6.1
+joblib
+
+# analysis (analysis/analyze.py)
+matplotlib>=3.8
+tabulate>=0.9
