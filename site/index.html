@@ -15,11 +15,21 @@
 
 <div class="aura" aria-hidden="true"></div>
 
+<button type="button" class="theme" id="theme" aria-label="Switch to dark mode">
+  <svg viewBox="0 0 24 24" class="i-moon" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+  <svg viewBox="0 0 24 24" class="i-sun" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+</button>
+
 <header class="hero band">
   <div class="hero-text">
-    <h1>Ideomimicry: Language Models Adopt the Political Stance of What They Read and Whom They Talk To</h1>
+    <h1><span class="brand" data-echo="Ideomimicry">Ideomimicry</span><span class="vh">: </span><span class="tagline">Language Models Adopt the Political Stance of What They Read and Whom They Talk To</span></h1>
     <p class="authors"><span>Adib Sakhawat</span><span>Syed Rifat Raiyan</span></p>
     <p class="affil">Systems and Software Lab (SSL), Department of Computer Science and Engineering<br>Islamic University of Technology, Dhaka, Bangladesh</p>
+    <dl class="figs">
+      <div><dt>69%</dt><dd>of the variance in a model's position comes from what it has read</dd></div>
+      <div><dt>4%</dt><dd>comes from which model it is</dd></div>
+      <div><dt>24</dt><dd>models from 17 developers</dd></div>
+    </dl>
     <div class="btns">
       <button class="btn" type="button" id="btn-cite" disabled aria-disabled="true" title="Coming soon">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4H8.5c0 2 1 3 2.5 3.5V17c-3-.5-4-3-4-6V7zm7 0h4v4h-2.5c0 2 1 3 2.5 3.5V17c-3-.5-4-3-4-6V7z"/></svg>
@@ -156,9 +166,9 @@
               <line x1="143" y1="8" x2="143" y2="134" class="gl"/><line x1="30" y1="71" x2="256" y2="71" class="gl"/>
               <g class="cloud"><circle cx="50" cy="40" r="2.2"/><circle cx="70" cy="110" r="2.2"/><circle cx="90" cy="95" r="2.2"/><circle cx="200" cy="30" r="2.2"/><circle cx="230" cy="50" r="2.2"/><circle cx="215" cy="100" r="2.2"/><circle cx="160" cy="60" r="2.2"/><circle cx="120" cy="120" r="2.2"/><circle cx="240" cy="22" r="2.2"/><circle cx="60" cy="70" r="2.2"/></g>
               <defs>
-                <marker id="mL" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#d7263d"/></marker>
-                <marker id="mR" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#1f5fbf"/></marker>
-                <marker id="mK" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" fill="#14213D"/></marker>
+                <marker id="mL" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" class="mkL"/></marker>
+                <marker id="mR" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" class="mkR"/></marker>
+                <marker id="mK" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" class="mk"/></marker>
               </defs>
               <line x1="132" y1="86" x2="92" y2="108" class="ar aL" marker-end="url(#mL)"/>
               <line x1="132" y1="86" x2="182" y2="46" class="ar aR" marker-end="url(#mR)"/>

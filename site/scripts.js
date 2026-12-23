@@ -2,6 +2,27 @@
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- theme: follows the device until the reader picks one ---------- */
+const root = document.documentElement;
+const themeBtn = document.getElementById('theme');
+const sysDark = matchMedia('(prefers-color-scheme: dark)');
+let saved = null;
+try { saved = localStorage.getItem('ideomimicry-theme'); } catch (e) { saved = null; }
+const isDark = () => (root.dataset.theme || (sysDark.matches ? 'dark' : 'light')) === 'dark';
+const paintTheme = () => {
+  root.classList.toggle('is-dark', isDark());
+  themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+};
+if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+paintTheme();
+sysDark.addEventListener('change', paintTheme);
+themeBtn.addEventListener('click', () => {
+  const next = isDark() ? 'light' : 'dark';
+  root.dataset.theme = next;
+  try { localStorage.setItem('ideomimicry-theme', next); } catch (e) { /* storage unavailable */ }
+  paintTheme();
+});
+
 /* ---------- background: random cyan / magenta tint ---------- */
 const aura = document.querySelector('.aura');
 const rnd = (a, b) => (a + Math.random() * (b - a)).toFixed(1) + '%';
