@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ideomimicry</title>
-<meta name="claude:search" content="Project page for the research paper Ideomimicry, on how language models adopt the political stance of the text they read and the users they talk to. A rotatable 3D plot shows where model positions land under no context, neutral, left and right context, followed by the abstract and an animated diagram of the study pipeline. Academic paper landing page in dark and light themes.">
+<meta name="claude:search" content="Project page for the research paper Ideomimicry, on how language models adopt the political stance of the text they read and the users they talk to. A rotatable 3D plot shows the 90% hulls of model positions under no context, neutral, left and right context, followed by the abstract and an animated diagram of the study pipeline. Academic paper landing page in dark and light themes.">
 <meta name="description" content="Ideomimicry: Language Models Adopt the Political Stance of What They Read and Whom They Talk To.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,9 +38,9 @@
 
   <figure class="hero-plot" id="plot">
     <div class="plot-cap" aria-live="polite"><span class="dot" id="cap-dot"></span><span id="cap-text">Right context or right-leaning user</span></div>
-    <canvas id="cube" aria-label="Rotatable 3D plot of mean model positions in CHES space under four conditions"></canvas>
+    <canvas id="cube" aria-label="Rotatable 3D plot of model positions in CHES space under four conditions, drawn as 90% hulls"></canvas>
     <div class="plot-keys" id="keys" role="group" aria-label="Show a condition"></div>
-    <figcaption>Mean position of 24 models on the three CHES axes. Small dots are single models. Drag to rotate.</figcaption>
+    <figcaption>Every projected answer set of the 24 models: each shape holds the central 90% of 2,520 points per condition, with the mean marked. Drag to rotate.</figcaption>
   </figure>
 </header>
 
