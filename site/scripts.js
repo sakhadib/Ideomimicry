@@ -231,4 +231,17 @@ const figWatch = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.45 });
 document.querySelectorAll('.chapter .fig').forEach(f => figWatch.observe(f));
+
+/* part links follow the chapter in view */
+const partLinks = [...document.querySelectorAll('.parts a')];
+const partWatch = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const id = en.target.id;
+    partLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'));
+    const cur = partLinks.find(a => a.getAttribute('href') === '#' + id);
+    if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
+}, { rootMargin: '-35% 0px -60% 0px' });
+document.querySelectorAll('.chapter').forEach(c => partWatch.observe(c));
 }
