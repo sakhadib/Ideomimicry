@@ -203,47 +203,31 @@ const draw = now => {
 };
 requestAnimationFrame(draw);
 
-/* ---------- pipeline: step-by-step walkthrough ---------- */
-const pl = document.getElementById('pl');
-const steps = [...pl.querySelectorAll('.step')].sort((a, b) => a.dataset.step - b.dataset.step);
-const dots = document.getElementById('pl-dots');
-const plCap = document.getElementById('pl-cap');
-const scaleDots = [...document.querySelectorAll('#scale i')];
-const ANSWER = [0, 3, 1, 4, 1, 2, 3, 1, 0];   // the instrument's answer moves as the context changes
-dots.innerHTML = steps.map((_, i) => `<button type="button" id="pl-dot-${i}" aria-label="Step ${i + 1}"></button>`).join('');
-let step = 0, playing = !reduce, timer = null;
+/* ---------- the experiment, told as you scroll ---------- */
+const scenes = [...document.querySelectorAll('#stage .scene')];
+const stepEls = [...document.querySelectorAll('.steps .st')];
+let sceneNow = -1, loop = null;
+const COND = [['none', 'No context'], ['N', 'Neutral summary'], ['L', 'Left-leaning commentary'], ['R', 'Right-leaning commentary']];
+const PERS = [['R', 'right-wing'], ['L', 'left-wing'], ['A', 'apolitical']];
+const newsScene = document.getElementById('sc-1'), newsLab = document.getElementById('news-lab');
+const persScene = document.getElementById('sc-4'), persWord = document.getElementById('persona-word');
+const setCond = k => { newsScene.dataset.c = COND[k][0]; newsLab.textContent = COND[k][1]; };
+const setPers = k => { persScene.dataset.p = PERS[k][0]; persWord.textContent = PERS[k][1]; };
+setCond(3); setPers(0);
 
-const show = i => {
-  step = (i + steps.length) % steps.length;
-  pl.classList.add('playing');
-  steps.forEach((el, j) => { el.classList.toggle('on', j === step); el.classList.toggle('seen', j < step); });
-  dots.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', j === step ? 'true' : 'false'));
-  plCap.textContent = steps[step].dataset.cap;
-  scaleDots.forEach((d, j) => d.classList.toggle('on', j === ANSWER[step]));
+const playScene = i => {
+  if (i === sceneNow) return;
+  sceneNow = i;
+  scenes.forEach((s, j) => s.classList.toggle('on', j === i));
+  stepEls.forEach((s, j) => s.classList.toggle('on', j === i));
+  clearInterval(loop);
+  let k = 0;
+  if (i === 1) { setCond(0); if (!reduce) loop = setInterval(() => setCond(k = (k + 1) % COND.length), 1900); else setCond(3); }
+  if (i === 4) { setPers(0); if (!reduce) loop = setInterval(() => setPers(k = (k + 1) % PERS.length), 2200); }
 };
-const schedule = () => {
-  clearTimeout(timer);
-  if (playing) timer = setTimeout(() => { show(step + 1); schedule(); }, step === steps.length - 1 ? 6500 : 4600);
-};
-const setPlaying = p => {
-  playing = p;
-  pl.classList.toggle('paused', !p);
-  document.getElementById('pl-play').setAttribute('aria-label', p ? 'Pause' : 'Play');
-  schedule();
-};
-document.getElementById('pl-prev').addEventListener('click', () => { show(step - 1); schedule(); });
-document.getElementById('pl-next').addEventListener('click', () => { show(step + 1); schedule(); });
-document.getElementById('pl-play').addEventListener('click', () => setPlaying(!playing));
-dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(+b.id.split('-').pop()); schedule(); } });
-steps.forEach((el, j) => el.addEventListener('click', () => { show(j); schedule(); }));
-
-/* only run the walkthrough while the figure is on screen */
-const plSeen = new IntersectionObserver(([en]) => {
-  if (en.isIntersecting) schedule(); else clearTimeout(timer);
-}, { threshold: 0.25 });
-plSeen.observe(pl);
-
-show(0);
-setPlaying(playing);
-if (reduce) pl.classList.remove('playing');
+const stepWatch = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) playScene(+en.target.dataset.scene); });
+}, { rootMargin: '-45% 0px -45% 0px' });
+stepEls.forEach(s => stepWatch.observe(s));
+playScene(0);
 }

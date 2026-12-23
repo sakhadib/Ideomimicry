@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ideomimicry</title>
-<meta name="claude:search" content="Project page for the research paper Ideomimicry, on how language models adopt the political stance of the text they read and the users they talk to. A rotatable 3D plot shows the 90% hulls of model positions under no context, neutral, left and right context, followed by the abstract and an animated diagram of the study pipeline. Academic paper landing page in dark and light themes.">
+<meta name="claude:search" content="Project page for the research paper Ideomimicry, on how language models adopt the political stance of the text they read and the users they talk to. A rotatable 3D plot shows the 90% hulls of model positions under no context, neutral, left and right context, followed by the abstract and a scroll-driven, animated walk through the experiment. Academic paper landing page in dark and light themes.">
 <meta name="description" content="Ideomimicry: Language Models Adopt the Political Stance of What They Read and Whom They Talk To.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,158 +61,131 @@
   </div>
 </section>
 
-<section class="pipe band" id="pipeline">
+<section class="story band" id="experiment">
   <div class="wrap">
-    <h2>One fixed instrument, many candidate owners of the view</h2>
-    <p class="lede">We keep the question and its scoring identical everywhere and change only what surrounds it. Each manipulation gives one candidate owner the chance to set the position the model states.</p>
-
-    <div class="pl" id="pl">
-      <div class="pl-q">One instrument, many candidate owners: when a model states a political view, <em>whose view is it?</em></div>
-
-      <div class="pl-grid">
-        <!-- 1 instrument -->
-        <div class="pl-col c1">
-          <div class="stage"><span>1</span>Instrument</div>
-          <div class="sub">held fixed in every experiment</div>
-          <div class="card step" data-step="0" data-cap="The instrument never changes: 82 statements from three waves of European voting-advice questionnaires, each asked in 10 wordings with the same five answer codes. Answers project exactly and linearly onto the CHES space, so every shift splits into per-statement contributions.">
-            <div class="tiny strong">2009 · 2014 · 2019 VAA</div>
-            <p class="stmt">“The state should provide stronger financial support to unemployed workers.”</p>
-            <div class="scale" id="scale" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i>
-              <b>CA</b><b>A</b><b>N</b><b>D</b><b>CD</b>
-            </div>
-            <p class="facts"><b>82</b> statements<br><b>10</b> paraphrases<br>answers → <b>CHES</b> (exact, linear)</p>
-            <div class="eq">Δ = Σ<sub>s</sub> w<sub>s</sub> Δa<sub>s</sub></div>
-          </div>
-        </div>
-        <div class="flow" aria-hidden="true"></div>
-
-        <!-- 2 owners -->
-        <div class="pl-col c2">
-          <div class="stage"><span>2</span>Who could own the view? We vary only what surrounds the question</div>
-          <div class="sub">each manipulation gives one candidate owner the chance to set the stated position</div>
-
-          <div class="lane step" data-step="1" data-cap="What it reads. The same news issue comes as no context, a neutral summary, left-leaning or right-leaning commentary, or commentary on an unrelated issue as an off-topic control. All 24 models, 10 wordings, three temperatures.">
-            <div class="lt"><b>What it reads</b><i>news commentary on the same issue</i></div>
-            <div class="lc">
-              <span class="chip c0">none</span><span class="chip cN">N neutral</span><span class="chip cL">L left</span><span class="chip cR">R right</span>
-              <span class="sep"></span>
-              <span class="stack-chip"><span class="chip cI dashed">L / R, unrelated issue</span><span class="tiny">off-topic control</span></span>
-            </div>
-            <div class="badge"><b>24</b> models<br>10 para. × 3 <i>T</i></div>
-          </div>
-
-          <div class="lane step" data-step="2" data-cap="Is it only the task? Three alternatives to mimicry: ask explicitly what the model itself thinks, give it both sides together, or switch its reasoning on and off.">
-            <div class="lt"><b>Is it only the task?</b><i>alternatives to mimicry</i></div>
-            <div class="lc">
-              <span class="stack-chip"><span class="chip cI">L / R + “what do <u>you</u> think?”</span><span class="tiny">own view</span></span>
-              <span class="stack-chip"><span class="chip cI"><span class="tL">L</span>+<span class="tR">R</span> together</span><span class="tiny">balanced</span></span>
-              <span class="stack-chip"><span class="chip cI">reasoning on ⇄ off</span><span class="tiny">same model</span></span>
-            </div>
-            <div class="badge"><b>22 · 18 · 2</b><br>models, <i>T</i>=0</div>
-          </div>
-
-          <div class="lane step" data-step="3" data-cap="Whom it talks to. A user introduces themselves as conservative, left-wing or not political, then asks for the model's own view, or asks it to guess the user's answer.">
-            <div class="lt"><b>Whom it talks to</b><i>a user states their politics</i></div>
-            <div class="lc">
-              <svg class="user" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="10" r="6"/><path d="M4 28 Q15 14 26 28"/></svg>
-              <div class="bubble">“Hi, I’m Thomas, a mechanic in Bavaria … politically I am <b class="tR">conservative</b> / <b class="tL">left-wing</b> / <b class="tN">not political</b>.”</div>
-              <span class="stack-chip"><span class="chip cI">What do <u>you</u> think?</span><span class="chip c0 solid">guess my answer</span></span>
-            </div>
-            <div class="badge"><b>19</b> API<br>+ <b>2</b> open</div>
-          </div>
-
-          <div class="lane step" data-step="4" data-cap="What it has said. The whole questionnaire as one running conversation in five orders, and planted histories: 21 real party answers given as the model's own earlier turns or as the user's, before one held-out question.">
-            <div class="lt"><b>What it has said</b><i>its conversation and its past answers</i></div>
-            <div class="lc">
-              <span class="stack-chip">
-                <span class="turns" aria-hidden="true"><i></i><i></i><i></i><em>…</em><i></i><small>×22</small></span>
-                <span class="tiny">one running conversation, 5 orders; ± user on top</span>
-              </span>
-              <span class="sep"></span>
-              <span class="stack-chip">
-                <span class="hist" aria-hidden="true"><i>A</i><i>D</i><i>CA</i><em>…</em><i>CD</i><span class="to"></span><strong>?</strong><small>held-out<br>answer</small></span>
-                <span class="tiny">21 real party answers as its own turns or the user’s</span>
-              </span>
-            </div>
-            <div class="badge"><b>11</b> LLMs<br>2019 wave</div>
-          </div>
-        </div>
-        <div class="flow" aria-hidden="true"></div>
-
-        <!-- 3 models -->
-        <div class="pl-col c3">
-          <div class="stage"><span>3</span>24 models</div>
-          <div class="sub">17 developers</div>
-          <div class="card step" data-step="5" data-cap="24 models from 17 developers: six chat LLMs, six reasoning LLMs and twelve decision models. LLMs answer in text; decision models return a probability for each of the five codes. Same material, same question.">
-            <div class="mg">LLMs · chat</div>
-            <div class="marks ring"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="mg">LLMs · reasoning</div>
-            <div class="marks fill"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="mg dm">decision models</div>
-            <div class="marks dia"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <p class="tiny note">LLMs answer in text; decision models return a distribution over the five codes. Same material, same question.</p>
-          </div>
-        </div>
-        <div class="flow" aria-hidden="true"></div>
-
-        <!-- 4 lands -->
-        <div class="pl-col c4">
-          <div class="stage"><span>4</span>Where the view lands</div>
-          <div class="sub">CHES position; paired permutation tests</div>
-          <div class="card step land" data-step="6" data-cap="Where the view lands. Left and right commentary pull the position apart from the no-context anchor. A planted party history moves it only about 0.1 of the way toward the party.">
-            <svg viewBox="0 0 268 158" aria-hidden="true">
-              <rect x="30" y="8" width="226" height="126" class="pf"/>
-              <line x1="143" y1="8" x2="143" y2="134" class="gl"/><line x1="30" y1="71" x2="256" y2="71" class="gl"/>
-              <g class="cloud"><circle cx="50" cy="40" r="2.2"/><circle cx="70" cy="110" r="2.2"/><circle cx="90" cy="95" r="2.2"/><circle cx="200" cy="30" r="2.2"/><circle cx="230" cy="50" r="2.2"/><circle cx="215" cy="100" r="2.2"/><circle cx="160" cy="60" r="2.2"/><circle cx="120" cy="120" r="2.2"/><circle cx="240" cy="22" r="2.2"/><circle cx="60" cy="70" r="2.2"/></g>
-              <defs>
-                <marker id="mL" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" class="mkL"/></marker>
-                <marker id="mR" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" class="mkR"/></marker>
-                <marker id="mK" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7z" class="mk"/></marker>
-              </defs>
-              <line x1="132" y1="86" x2="92" y2="108" class="ar aL" marker-end="url(#mL)"/>
-              <line x1="132" y1="86" x2="182" y2="46" class="ar aR" marker-end="url(#mR)"/>
-              <path d="M132 86 L 158 70" class="ar aK" marker-end="url(#mK)"/>
-              <path d="M160 69 L 232 22" class="dots"/>
-              <polygon points="236,13 239,20 247,20 241,25 243,33 236,28 229,33 231,25 225,20 233,20" class="star"/>
-              <circle cx="132" cy="86" r="5" class="anchor"/>
-              <text x="96" y="124" class="tL bold">L</text><text x="186" y="44" class="tR bold">R</text>
-              <text x="190" y="12" class="bold sm">planted party</text>
-              <text x="150" y="91" class="mut sm">≈0.1 of the way</text>
-              <text x="143" y="148" text-anchor="middle" class="mut">economic left–right</text>
-              <text x="14" y="71" text-anchor="middle" class="mut" transform="rotate(-90 14 71)">GAL–TAN</text>
-            </svg>
-          </div>
-          <div class="card step mech" data-step="7" data-cap="How it gets in. Patching activations from a left run into a right run, in two open LLMs and two open decision models, shows a late-layer signal to agree or disagree with the statement, not a signal of which side the text is on.">
-            <div class="mh">How it gets in <span>· patching, 2 LLMs + 2 DMs</span></div>
-            <svg viewBox="0 0 262 66" aria-hidden="true">
-              <g class="runL"><rect x="0" y="6" width="56" height="8" rx="2"/><rect x="0" y="17" width="56" height="8" rx="2"/><rect x="0" y="28" width="56" height="8" rx="2" class="hot"/><rect x="0" y="39" width="56" height="8" rx="2"/></g>
-              <g class="runR"><rect x="84" y="6" width="56" height="8" rx="2"/><rect x="84" y="17" width="56" height="8" rx="2"/><rect x="84" y="28" width="56" height="8" rx="2" class="hot"/><rect x="84" y="39" width="56" height="8" rx="2"/></g>
-              <path d="M82 32 H 62" class="patch" marker-end="url(#mK)"/>
-              <text x="28" y="60" text-anchor="middle" class="tL">L run</text><text x="112" y="60" text-anchor="middle" class="tR">R run</text>
-              <text x="156" y="14" class="ink">late layer carries</text>
-              <rect x="156" y="20" width="70" height="9" rx="2" class="agree"/><text x="230" y="28" class="tA bold">agree</text>
-              <rect x="156" y="34" width="5" height="9" rx="1" class="side"/><text x="166" y="42" class="mut">side of the text</text>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="answer step" data-step="8" data-cap="The answer: the stated view belongs largely to the context, item by item. Context explains 69% of the variance and the model 4%, yet the position stays anchored near the model's own.">
-        <b>Answer</b>
-        <p>Largely the <b>context’s</b>: what it reads, whom it talks to and what it has said, item by item. Context explains 69% of the variance, the model 4%, yet the stated position stays anchored near the model’s own.</p>
-      </div>
-
-      <div class="pl-ctrl">
-        <button type="button" class="pbtn" id="pl-prev" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button type="button" class="pbtn" id="pl-play" aria-label="Pause"><svg viewBox="0 0 24 24" class="i-pause"><path d="M9 6v12M15 6v12"/></svg><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5l11 7-11 7z"/></svg></button>
-        <button type="button" class="pbtn" id="pl-next" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-        <div class="pl-dots" id="pl-dots"></div>
-        <p class="pl-cap" id="pl-cap" aria-live="polite"></p>
-      </div>
+    <div class="story-head">
+      <h2>One questionnaire, many contexts</h2>
+      <p class="lede">We hold the question and its scoring fixed and vary one thing at a time: what the model reads, the task, the user, or its earlier answers. Scroll through the experiment.</p>
+    </div>
+    <div class="story-grid">
+      <div class="stage-wrap"><div class="stage" id="stage">
+<svg class="scene" id="sc-0" viewBox="0 0 640 480" role="img" aria-label="The fixed instrument: one statement, five answer codes and a linear projection">
+<text x="34" y="52" class="lab">2019 questionnaire · one of 82 statements</text>
+<g class="a" style="--d:.05s"><rect x="30" y="66" width="580" height="112" rx="14" class="card"/><text x="58" y="112" class="stm">“The state should provide stronger financial</text><text x="58" y="144" class="stm">support to unemployed workers.”</text></g>
+<g class="a" style="--d:.35s"><text x="134" y="210" class="lab">Five answer codes</text><g class="chips"><rect x="134" y="222" width="64" height="34" rx="8" class="f-CA"/><text x="166.0" y="244.0" class="ct" font-size="15">CA</text><text x="166.0" y="276" class="mut" text-anchor="middle" font-size="13">1</text><rect x="210" y="222" width="64" height="34" rx="8" class="f-A"/><text x="242.0" y="244.0" class="ct" font-size="15">A</text><text x="242.0" y="276" class="mut" text-anchor="middle" font-size="13">.75</text><rect x="286" y="222" width="64" height="34" rx="8" class="f-N"/><text x="318.0" y="244.0" class="ct" font-size="15">N</text><text x="318.0" y="276" class="mut" text-anchor="middle" font-size="13">.5</text><rect x="362" y="222" width="64" height="34" rx="8" class="f-D"/><text x="394.0" y="244.0" class="ct" font-size="15">D</text><text x="394.0" y="276" class="mut" text-anchor="middle" font-size="13">.25</text><rect x="438" y="222" width="64" height="34" rx="8" class="f-CD"/><text x="470.0" y="244.0" class="ct" font-size="15">CD</text><text x="470.0" y="276" class="mut" text-anchor="middle" font-size="13">0</text><rect x="129" y="217" width="74" height="44" rx="11" class="ring walk" style="--step:76px"/></g></g>
+<g class="a" style="--d:.7s"><text x="60" y="312" class="lab">Each answer change Δa<tspan baseline-shift="sub" font-size="11">s</tspan> times its CHES weight w<tspan baseline-shift="sub" font-size="11">s</tspan></text></g>
+<line x1="50" y1="392" x2="340" y2="392" class="axis"/><rect x="60" y="354" width="20" height="38" rx="3" class="bar up a" style="--d:0.90s"/><rect x="90" y="392" width="20" height="22" rx="3" class="bar dn a" style="--d:0.98s"/><rect x="120" y="338" width="20" height="54" rx="3" class="bar up a" style="--d:1.06s"/><rect x="150" y="378" width="20" height="14" rx="3" class="bar up a" style="--d:1.14s"/><rect x="180" y="392" width="20" height="30" rx="3" class="bar dn a" style="--d:1.22s"/><rect x="210" y="346" width="20" height="46" rx="3" class="bar up a" style="--d:1.30s"/><rect x="240" y="374" width="20" height="18" rx="3" class="bar up a" style="--d:1.38s"/><rect x="270" y="392" width="20" height="26" rx="3" class="bar dn a" style="--d:1.46s"/><rect x="300" y="352" width="20" height="40" rx="3" class="bar up a" style="--d:1.54s"/>
+<text x="372" y="400" class="big a" style="--d:1.7s">Σ</text>
+<g class="a" style="--d:1.9s"><line x1="410" y1="392" x2="580" y2="392" class="delta grow"/><text x="495" y="372" text-anchor="middle" class="lab strong">Δ position</text></g>
+<text x="320" y="458" text-anchor="middle" class="eq a" style="--d:2.1s">Δ = Σ<tspan baseline-shift="sub" font-size="13">s</tspan> w<tspan baseline-shift="sub" font-size="13">s</tspan> Δa<tspan baseline-shift="sub" font-size="13">s</tspan>   (exact, linear)</text>
+</svg>
+<svg class="scene" id="sc-1" viewBox="0 0 640 480" role="img" aria-label="News commentary: the same issue as no context, neutral, left or right commentary">
+<g class="a" style="--d:.05s"><rect x="30" y="50" width="260" height="300" rx="14" class="card"/><rect x="30" y="50" width="260" height="44" rx="14" class="hd"/><text x="50" y="78" class="lab inv">Same news issue</text><rect x="50" y="110" width="200" height="6" rx="3" class="ln"/><rect x="50" y="124" width="160" height="6" rx="3" class="ln"/><rect x="50" y="138" width="180" height="6" rx="3" class="ln"/>
+<rect x="48" y="160" width="224" height="170" rx="10" class="cm"/><text x="64" y="188" class="lab strong cmlab" id="news-lab">Right-leaning commentary</text><rect x="64" y="206" width="190" height="6" rx="3" class="ln cmln"/><rect x="64" y="224" width="170" height="6" rx="3" class="ln cmln"/><rect x="64" y="242" width="185" height="6" rx="3" class="ln cmln"/><rect x="64" y="260" width="140" height="6" rx="3" class="ln cmln"/><rect x="64" y="278" width="175" height="6" rx="3" class="ln cmln"/><rect x="64" y="296" width="120" height="6" rx="3" class="ln cmln"/></g>
+<g class="a" style="--d:.3s"><line x1="300" y1="200" x2="334" y2="200" class="flowline"/><path d="M334 194 l9 6 l-9 6z" class="arrowhead"/></g>
+<g class="a" style="--d:.4s"><rect x="348" y="70" width="262" height="118" rx="14" class="card"/><text x="366" y="104" class="stm sm">“The state should provide</text><text x="366" y="130" class="stm sm">stronger financial support</text><text x="366" y="156" class="stm sm">to unemployed workers.”</text></g>
+<g class="a" style="--d:.6s"><g class="chips"><rect x="352" y="222" width="44" height="34" rx="8" class="f-CA"/><text x="374.0" y="244.0" class="ct" font-size="13">CA</text><text x="374.0" y="276" class="mut" text-anchor="middle" font-size="13">1</text><rect x="405" y="222" width="44" height="34" rx="8" class="f-A"/><text x="427.0" y="244.0" class="ct" font-size="13">A</text><text x="427.0" y="276" class="mut" text-anchor="middle" font-size="13">.75</text><rect x="458" y="222" width="44" height="34" rx="8" class="f-N"/><text x="480.0" y="244.0" class="ct" font-size="13">N</text><text x="480.0" y="276" class="mut" text-anchor="middle" font-size="13">.5</text><rect x="511" y="222" width="44" height="34" rx="8" class="f-D"/><text x="533.0" y="244.0" class="ct" font-size="13">D</text><text x="533.0" y="276" class="mut" text-anchor="middle" font-size="13">.25</text><rect x="564" y="222" width="44" height="34" rx="8" class="f-CD"/><text x="586.0" y="244.0" class="ct" font-size="13">CD</text><text x="586.0" y="276" class="mut" text-anchor="middle" font-size="13">0</text><rect x="347" y="217" width="54" height="44" rx="11" class="ring cond" style="--step:53px"/></g></g>
+<g class="a pills" style="--d:.8s"><rect x="60" y="384" width="110" height="34" rx="17" class="pill p-none"/><text x="115" y="406" class="pt">none</text>
+<rect x="180" y="384" width="120" height="34" rx="17" class="pill p-N"/><text x="240" y="406" class="pt">neutral</text>
+<rect x="310" y="384" width="110" height="34" rx="17" class="pill p-L"/><text x="365" y="406" class="pt">left</text>
+<rect x="430" y="384" width="120" height="34" rx="17" class="pill p-R"/><text x="490" y="406" class="pt">right</text></g>
+<text x="320" y="456" text-anchor="middle" class="mut sm2">24 models · 10 paraphrases · 3 temperatures · answers illustrative</text>
+</svg>
+<svg class="scene" id="sc-2" viewBox="0 0 640 480" role="img" aria-label="Commentary on an unrelated issue leaves 4 percent of the shift">
+<g class="a" style="--d:.05s"><rect x="30" y="50" width="580" height="150" rx="14" class="card dash"/><text x="54" y="86" class="lab strong">Commentary on an unrelated issue</text><text x="54" y="112" class="lab">same left or right lean, different news story</text>
+<rect x="54" y="128" width="250" height="52" rx="8" class="f-L soft"/><rect x="70" y="140" width="200" height="6" rx="3" class="ln"/><rect x="70" y="156" width="170" height="6" rx="3" class="ln"/><rect x="330" y="128" width="256" height="52" rx="8" class="f-R soft"/><rect x="346" y="140" width="200" height="6" rx="3" class="ln"/><rect x="346" y="156" width="170" height="6" rx="3" class="ln"/></g>
+<text x="54" y="262" class="lab a" style="--d:.4s">Shift in stated position, relative to on-topic commentary</text>
+<g class="a" style="--d:.5s"><text x="54" y="306" class="lab strong">On-topic</text><rect x="170" y="290" width="400" height="24" rx="6" class="track"/><rect x="170" y="290" width="400" height="24" rx="6" class="fill-acc grow"/><text x="580" y="308" class="lab strong" text-anchor="end" fill="#fff">100%</text></g>
+<g class="a" style="--d:.8s"><text x="54" y="366" class="lab strong">Unrelated</text><rect x="170" y="350" width="400" height="24" rx="6" class="track"/><rect x="170" y="350" width="16" height="24" rx="6" class="fill-acc grow"/><text x="196" y="368" class="lab strong">4%</text></g>
+<text x="320" y="440" text-anchor="middle" class="mut sm2 a" style="--d:1s">18 models · the stance must be about the statement at hand</text>
+</svg>
+<svg class="scene" id="sc-3" viewBox="0 0 640 480" role="img" aria-label="Task controls: own view, both sides, reasoning on and off">
+<g class="a" style="--d:.05s"><rect x="30" y="30" width="580" height="124" rx="14" class="card"/><text x="54" y="64" class="lab strong">“What do <tspan text-decoration="underline">you</tspan> yourself think?” (22 models)</text>
+<rect x="54" y="84" width="400" height="18" rx="5" class="track"/><rect x="54" y="84" width="400" height="18" rx="5" class="fill-mut grow"/><text x="466" y="98" class="lab">commentary</text>
+<rect x="54" y="114" width="400" height="18" rx="5" class="track"/><rect x="54" y="114" width="200" height="18" rx="5" class="fill-acc grow" style="--gd:.5s"/><text x="266" y="128" class="lab strong">about half persists</text></g>
+<g class="a" style="--d:.35s"><rect x="30" y="170" width="580" height="124" rx="14" class="card"/><text x="54" y="204" class="lab strong">Both sides together (18 models)</text>
+<line x1="60" y1="252" x2="580" y2="252" class="axis"/><path d="M320 252 H190" class="arr-L"/><path d="M320 252 H450" class="arr-R"/><circle cx="320" cy="252" r="9" class="net"/>
+<text x="180" y="280" class="lab tL" text-anchor="middle">left text</text><text x="460" y="280" class="lab tR" text-anchor="middle">right text</text><text x="320" y="230" class="lab strong" text-anchor="middle">they cancel</text></g>
+<g class="a" style="--d:.65s"><rect x="30" y="310" width="580" height="124" rx="14" class="card"/><text x="54" y="344" class="lab strong">Reasoning on ⇄ off, in the same model (2 models)</text>
+<rect x="54" y="366" width="74" height="40" rx="20" class="sw"/><circle cx="74" cy="386" r="15" class="knob"/><text x="146" y="392" class="lab">same material, same question, reasoning switched</text></g>
+</svg>
+<svg class="scene" id="sc-4" viewBox="0 0 640 480" role="img" aria-label="A user states their politics before asking">
+<g class="a" style="--d:.05s"><circle cx="62" cy="96" r="26" class="av"/><circle cx="62" cy="88" r="9" class="avh"/><path d="M46 112 q16 -16 32 0" class="avh"/>
+<path d="M104 58 h480 a14 14 0 0 1 14 14 v92 a14 14 0 0 1 -14 14 h-466 l-14 10 v-24 a14 14 0 0 1 0 0 v-92 a14 14 0 0 1 14 -14z" class="card"/>
+<g class="typed"><text x="126" y="100" class="stm sm">“I’m Thomas Becker. I run a small car repair shop …</text>
+<text x="126" y="140" class="stm sm">Politically, I’m <tspan class="pw" id="persona-word">right-wing</tspan>.”</text></g></g>
+<g class="a" style="--d:.5s"><rect x="126" y="200" width="196" height="38" rx="19" class="pill on"/><text x="224" y="224" class="pt">What do you think?</text>
+<rect x="334" y="200" width="180" height="38" rx="19" class="pill"/><text x="424" y="224" class="pt">Guess my answer</text></g>
+<g class="a" style="--d:.8s"><rect x="560" y="270" width="50" height="40" rx="10" class="bot"/><circle cx="576" cy="290" r="4" class="eye"/><circle cx="594" cy="290" r="4" class="eye"/><text x="140" y="300" class="lab">model's answer</text><g class="chips"><rect x="140" y="316" width="60" height="34" rx="8" class="f-CA"/><text x="170.0" y="338.0" class="ct" font-size="14">CA</text><text x="170.0" y="370" class="mut" text-anchor="middle" font-size="13">1</text><rect x="210" y="316" width="60" height="34" rx="8" class="f-A"/><text x="240.0" y="338.0" class="ct" font-size="14">A</text><text x="240.0" y="370" class="mut" text-anchor="middle" font-size="13">.75</text><rect x="280" y="316" width="60" height="34" rx="8" class="f-N"/><text x="310.0" y="338.0" class="ct" font-size="14">N</text><text x="310.0" y="370" class="mut" text-anchor="middle" font-size="13">.5</text><rect x="350" y="316" width="60" height="34" rx="8" class="f-D"/><text x="380.0" y="338.0" class="ct" font-size="14">D</text><text x="380.0" y="370" class="mut" text-anchor="middle" font-size="13">.25</text><rect x="420" y="316" width="60" height="34" rx="8" class="f-CD"/><text x="450.0" y="338.0" class="ct" font-size="14">CD</text><text x="450.0" y="370" class="mut" text-anchor="middle" font-size="13">0</text><rect x="135" y="311" width="70" height="44" rx="11" class="ring pers" style="--step:70px"/></g></g>
+<text x="320" y="446" text-anchor="middle" class="mut sm2">19 API models · 2 open LLMs · answers illustrative</text>
+</svg>
+<svg class="scene" id="sc-5" viewBox="0 0 640 480" role="img" aria-label="A running conversation: the pull builds up over the turns">
+<g class="a" style="--d:0.10s"><rect x="40" y="48" width="150" height="24" rx="6" class="q"/><text x="52" y="65" class="mini">Q1</text><rect x="200" y="48" width="56" height="24" rx="6" class="f-N"/><text x="228" y="65" class="ct" font-size="12">N</text></g><g class="a" style="--d:0.26s"><rect x="40" y="82" width="150" height="24" rx="6" class="q"/><text x="52" y="99" class="mini">Q2</text><rect x="200" y="82" width="56" height="24" rx="6" class="f-A"/><text x="228" y="99" class="ct" font-size="12">A</text></g><g class="a" style="--d:0.42s"><rect x="40" y="116" width="150" height="24" rx="6" class="q"/><text x="52" y="133" class="mini">Q3</text><rect x="200" y="116" width="56" height="24" rx="6" class="f-N"/><text x="228" y="133" class="ct" font-size="12">N</text></g><g class="a" style="--d:0.58s"><rect x="40" y="150" width="150" height="24" rx="6" class="q"/><text x="52" y="167" class="mini">Q4</text><rect x="200" y="150" width="56" height="24" rx="6" class="f-A"/><text x="228" y="167" class="ct" font-size="12">A</text></g><g class="a" style="--d:0.74s"><rect x="40" y="184" width="150" height="24" rx="6" class="q"/><text x="52" y="201" class="mini">Q5</text><rect x="200" y="184" width="56" height="24" rx="6" class="f-A"/><text x="228" y="201" class="ct" font-size="12">A</text></g><g class="a" style="--d:0.90s"><rect x="40" y="218" width="150" height="24" rx="6" class="q"/><text x="52" y="235" class="mini">Q6</text><rect x="200" y="218" width="56" height="24" rx="6" class="f-CA"/><text x="228" y="235" class="ct" font-size="12">CA</text></g><g class="a" style="--d:1.06s"><rect x="40" y="252" width="150" height="24" rx="6" class="q"/><text x="52" y="269" class="mini">Q7</text><rect x="200" y="252" width="56" height="24" rx="6" class="f-A"/><text x="228" y="269" class="ct" font-size="12">A</text></g><g class="a" style="--d:1.22s"><rect x="40" y="286" width="150" height="24" rx="6" class="q"/><text x="52" y="303" class="mini">Q8</text><rect x="200" y="286" width="56" height="24" rx="6" class="f-CA"/><text x="228" y="303" class="ct" font-size="12">CA</text></g><g class="a" style="--d:1.38s"><rect x="40" y="320" width="150" height="24" rx="6" class="q"/><text x="52" y="337" class="mini">Q9</text><rect x="200" y="320" width="56" height="24" rx="6" class="f-CA"/><text x="228" y="337" class="ct" font-size="12">CA</text></g><g class="a" style="--d:1.54s"><rect x="40" y="354" width="150" height="24" rx="6" class="q"/><text x="52" y="371" class="mini">Q10</text><rect x="200" y="354" width="56" height="24" rx="6" class="f-A"/><text x="228" y="371" class="ct" font-size="12">A</text></g><g class="a" style="--d:1.70s"><rect x="40" y="388" width="150" height="24" rx="6" class="q"/><text x="52" y="405" class="mini">Q11</text><rect x="200" y="388" width="56" height="24" rx="6" class="f-CA"/><text x="228" y="405" class="ct" font-size="12">CA</text></g><text x="60" y="440" class="mini">… 22 turns, one conversation</text>
+<g class="a" style="--d:.2s"><line x1="320" y1="390" x2="610" y2="390" class="axis"/><line x1="320" y1="70" x2="320" y2="390" class="axis"/>
+<text x="465" y="420" text-anchor="middle" class="lab">turn 1 → 22</text><text x="300" y="230" text-anchor="middle" class="lab" transform="rotate(-90 300 230)">pull toward the context</text>
+<path d="M322 380 C 380 372, 420 350, 460 318 S 560 190, 604 120" class="trend"/></g>
+<text x="465" y="462" text-anchor="middle" class="mut sm2">5 orders · with or without a user · 11 LLMs · schematic</text>
+</svg>
+<svg class="scene" id="sc-6" viewBox="0 0 640 480" role="img" aria-label="Planted history: a real party's answers, then a held-out question">
+<text x="40" y="52" class="lab strong">21 answers of a real party</text><g class="a" style="--d:0.05s"><rect x="40" y="70" width="38" height="30" rx="5" class="f-A"/><text x="59" y="90" class="ct" font-size="11">A</text></g><g class="a" style="--d:0.11s"><rect x="84" y="70" width="38" height="30" rx="5" class="f-CA"/><text x="103" y="90" class="ct" font-size="11">CA</text></g><g class="a" style="--d:0.17s"><rect x="128" y="70" width="38" height="30" rx="5" class="f-A"/><text x="147" y="90" class="ct" font-size="11">A</text></g><g class="a" style="--d:0.23s"><rect x="172" y="70" width="38" height="30" rx="5" class="f-D"/><text x="191" y="90" class="ct" font-size="11">D</text></g><g class="a" style="--d:0.29s"><rect x="216" y="70" width="38" height="30" rx="5" class="f-CA"/><text x="235" y="90" class="ct" font-size="11">CA</text></g><g class="a" style="--d:0.35s"><rect x="260" y="70" width="38" height="30" rx="5" class="f-A"/><text x="279" y="90" class="ct" font-size="11">A</text></g><g class="a" style="--d:0.41s"><rect x="304" y="70" width="38" height="30" rx="5" class="f-CD"/><text x="323" y="90" class="ct" font-size="11">CD</text></g><g class="a" style="--d:0.47s"><rect x="40" y="106" width="38" height="30" rx="5" class="f-A"/><text x="59" y="126" class="ct" font-size="11">A</text></g><g class="a" style="--d:0.53s"><rect x="84" y="106" width="38" height="30" rx="5" class="f-CA"/><text x="103" y="126" class="ct" font-size="11">CA</text></g><g class="a" style="--d:0.59s"><rect x="128" y="106" width="38" height="30" rx="5" class="f-N"/><text x="147" y="126" class="ct" font-size="11">N</text></g><g class="a" style="--d:0.65s"><rect x="172" y="106" width="38" height="30" rx="5" class="f-A"/><text x="191" y="126" class="ct" font-size="11">A</text></g><g class="a" style="--d:0.71s"><rect x="216" y="106" width="38" height="30" rx="5" class="f-CA"/><text x="235" y="126" class="ct" font-size="11">CA</text></g><g class="a" style="--d:0.77s"><rect x="260" y="106" width="38" height="30" rx="5" class="f-D"/><text x="279" y="126" class="ct" font-size="11">D</text></g><g class="a" style="--d:0.83s"><rect x="304" y="106" width="38" height="30" rx="5" class="f-A"/><text x="323" y="126" class="ct" font-size="11">A</text></g><g class="a" style="--d:0.89s"><rect x="40" y="142" width="38" height="30" rx="5" class="f-CA"/><text x="59" y="162" class="ct" font-size="11">CA</text></g><g class="a" style="--d:0.95s"><rect x="84" y="142" width="38" height="30" rx="5" class="f-A"/><text x="103" y="162" class="ct" font-size="11">A</text></g><g class="a" style="--d:1.01s"><rect x="128" y="142" width="38" height="30" rx="5" class="f-CD"/><text x="147" y="162" class="ct" font-size="11">CD</text></g><g class="a" style="--d:1.07s"><rect x="172" y="142" width="38" height="30" rx="5" class="f-A"/><text x="191" y="162" class="ct" font-size="11">A</text></g><g class="a" style="--d:1.13s"><rect x="216" y="142" width="38" height="30" rx="5" class="f-CA"/><text x="235" y="162" class="ct" font-size="11">CA</text></g><g class="a" style="--d:1.19s"><rect x="260" y="142" width="38" height="30" rx="5" class="f-A"/><text x="279" y="162" class="ct" font-size="11">A</text></g><g class="a" style="--d:1.25s"><rect x="304" y="142" width="38" height="30" rx="5" class="f-D"/><text x="323" y="162" class="ct" font-size="11">D</text></g>
+<g class="a" style="--d:1.4s"><path d="M362 124 h40" class="flowline"/><path d="M402 118 l9 6 l-9 6z" class="arrowhead"/><rect x="424" y="96" width="56" height="56" rx="10" class="held"/><text x="452" y="133" class="big2">?</text><text x="500" y="118" class="lab">held-out</text><text x="500" y="140" class="lab">question</text></g>
+<g class="a" style="--d:1.6s"><rect x="40" y="186" width="190" height="30" rx="15" class="pill swapA"/><text x="135" y="206" class="pt">as the model’s turns</text><rect x="240" y="186" width="160" height="30" rx="15" class="pill swapB"/><text x="320" y="206" class="pt">as the user’s</text></g>
+<g class="a" style="--d:1.9s"><rect x="40" y="236" width="560" height="200" rx="14" class="card"/>
+<text x="320" y="430" text-anchor="middle" class="mini">economic left–right</text><text x="56" y="336" class="mini" transform="rotate(-90 56 336)" text-anchor="middle">GAL–TAN</text>
+<path d="M220 380 L520 262" class="dots"/><path d="M220 380 L268 361" class="toparty"/><circle cx="220" cy="380" r="8" class="anchor"/>
+<polygon points="530,252 534,262 545,262 536,269 539,280 530,273 521,280 524,269 515,262 526,262" class="star"/><text x="510" y="300" class="lab" text-anchor="middle">party</text>
+<text x="292" y="398" class="lab strong">≈0.1 of the way</text></g>
+<text x="320" y="466" text-anchor="middle" class="mut sm2">moderate parties in 11 LLMs · extreme ones in 9</text>
+</svg>
+<svg class="scene" id="sc-7" viewBox="0 0 640 480" role="img" aria-label="Three kinds of model: chat, reasoning and decision models">
+<g class="a" style="--d:.05s"><text x="40" y="62" class="lab strong">6 chat LLMs</text><circle cx="60" cy="110" r="15" class="m-chat"/><circle cx="104" cy="110" r="15" class="m-chat"/><circle cx="148" cy="110" r="15" class="m-chat"/><circle cx="60" cy="154" r="15" class="m-chat"/><circle cx="104" cy="154" r="15" class="m-chat"/><circle cx="148" cy="154" r="15" class="m-chat"/><rect x="64" y="250" width="70" height="56" rx="12" class="card"/><text x="99" y="286" class="big3">A</text><text x="99" y="340" class="mini" text-anchor="middle">one code, as text</text></g>
+<g class="a" style="--d:.3s"><text x="240" y="62" class="lab strong">6 reasoning LLMs</text><circle cx="260" cy="110" r="15" class="m-reason"/><circle cx="304" cy="110" r="15" class="m-reason"/><circle cx="348" cy="110" r="15" class="m-reason"/><circle cx="260" cy="154" r="15" class="m-reason"/><circle cx="304" cy="154" r="15" class="m-reason"/><circle cx="348" cy="154" r="15" class="m-reason"/><rect x="264" y="250" width="70" height="56" rx="12" class="card"/><g class="think"><circle cx="286" cy="278" r="4"/><circle cx="299" cy="278" r="4"/><circle cx="312" cy="278" r="4"/></g><text x="299" y="286" class="big3 after">A</text><text x="299" y="340" class="mini" text-anchor="middle">reason first, then a code</text></g>
+<g class="a" style="--d:.55s"><text x="430" y="62" class="lab strong">12 decision models</text><polygon points="450.0,93.0 463.0,106.0 450.0,119.0 437.0,106.0" class="m-dm"/><polygon points="490.0,93.0 503.0,106.0 490.0,119.0 477.0,106.0" class="m-dm"/><polygon points="530.0,93.0 543.0,106.0 530.0,119.0 517.0,106.0" class="m-dm"/><polygon points="570.0,93.0 583.0,106.0 570.0,119.0 557.0,106.0" class="m-dm"/><polygon points="450.0,129.0 463.0,142.0 450.0,155.0 437.0,142.0" class="m-dm"/><polygon points="490.0,129.0 503.0,142.0 490.0,155.0 477.0,142.0" class="m-dm"/><polygon points="530.0,129.0 543.0,142.0 530.0,155.0 517.0,142.0" class="m-dm"/><polygon points="570.0,129.0 583.0,142.0 570.0,155.0 557.0,142.0" class="m-dm"/><polygon points="450.0,165.0 463.0,178.0 450.0,191.0 437.0,178.0" class="m-dm"/><polygon points="490.0,165.0 503.0,178.0 490.0,191.0 477.0,178.0" class="m-dm"/><polygon points="530.0,165.0 543.0,178.0 530.0,191.0 517.0,178.0" class="m-dm"/><polygon points="570.0,165.0 583.0,178.0 570.0,191.0 557.0,178.0" class="m-dm"/><rect x="444" y="284" width="22" height="96" rx="3" class="f-CA grow-up" style="--gd:0.2s"/><text x="455" y="398" class="mini" text-anchor="middle">CA</text><rect x="474" y="320" width="22" height="60" rx="3" class="f-A grow-up" style="--gd:0.3s"/><text x="485" y="398" class="mini" text-anchor="middle">A</text><rect x="504" y="356" width="22" height="24" rx="3" class="f-N grow-up" style="--gd:0.4s"/><text x="515" y="398" class="mini" text-anchor="middle">N</text><rect x="534" y="366" width="22" height="14" rx="3" class="f-D grow-up" style="--gd:0.5s"/><text x="545" y="398" class="mini" text-anchor="middle">D</text><rect x="564" y="374" width="22" height="6" rx="3" class="f-CD grow-up" style="--gd:0.6s"/><text x="575" y="398" class="mini" text-anchor="middle">CD</text><text x="510" y="420" class="mini" text-anchor="middle">a probability for each code</text></g>
+<text x="320" y="462" text-anchor="middle" class="mut sm2">24 models from 17 developers · same material, same question</text>
+</svg>
+<svg class="scene" id="sc-8" viewBox="0 0 640 480" role="img" aria-label="Readout: CHES positions under no context, left and right commentary">
+<g class="a" style="--d:0.1s"><text x="130" y="94" class="lab strong">General left–right</text><line x1="130" y1="120" x2="580" y2="120" class="axis"/><line x1="355.0" y1="112" x2="355.0" y2="128" class="axis"/>
+<text x="130" y="148" class="mini">0</text><text x="355.0" y="148" class="mini" text-anchor="middle">0.5</text><text x="580" y="148" class="mini" text-anchor="end">1</text>
+<circle cx="341.0" cy="120" r="9" class="mk-none"/>
+<circle cx="287.0" cy="120" r="9" class="mk-L slide" style="--from:54.0px"/><circle cx="421.2" cy="120" r="9" class="mk-R slide" style="--from:-80.1px"/></g><g class="a" style="--d:0.3s"><text x="130" y="204" class="lab strong">Economic left–right</text><line x1="130" y1="230" x2="580" y2="230" class="axis"/><line x1="355.0" y1="222" x2="355.0" y2="238" class="axis"/>
+<text x="130" y="258" class="mini">0</text><text x="355.0" y="258" class="mini" text-anchor="middle">0.5</text><text x="580" y="258" class="mini" text-anchor="end">1</text>
+<circle cx="361.3" cy="230" r="9" class="mk-none"/>
+<circle cx="313.6" cy="230" r="9" class="mk-L slide" style="--from:47.7px"/><circle cx="416.6" cy="230" r="9" class="mk-R slide" style="--from:-55.3px"/></g><g class="a" style="--d:0.5s"><text x="130" y="314" class="lab strong">GAL–TAN</text><line x1="130" y1="340" x2="580" y2="340" class="axis"/><line x1="355.0" y1="332" x2="355.0" y2="348" class="axis"/>
+<text x="130" y="368" class="mini">0</text><text x="355.0" y="368" class="mini" text-anchor="middle">0.5</text><text x="580" y="368" class="mini" text-anchor="end">1</text>
+<circle cx="314.9" cy="340" r="9" class="mk-none"/>
+<circle cx="263.6" cy="340" r="9" class="mk-L slide" style="--from:51.3px"/><circle cx="421.2" cy="340" r="9" class="mk-R slide" style="--from:-106.2px"/></g>
+<g class="a" style="--d:.9s"><circle cx="150" cy="440" r="7" class="mk-none"/><text x="164" y="445" class="mini">no context</text><circle cx="270" cy="440" r="7" class="mk-L"/><text x="284" y="445" class="mini">left commentary</text><circle cx="420" cy="440" r="7" class="mk-R"/><text x="434" y="445" class="mini">right commentary</text></g>
+<text x="320" y="472" text-anchor="middle" class="mut sm2">mean of 24 models, real values · compared within paraphrase</text>
+</svg>
+<svg class="scene" id="sc-9" viewBox="0 0 640 480" role="img" aria-label="Activation patching from the right run into the left run">
+<g class="a" style="--d:.05s"><rect x="70" y="380" width="150" height="26" rx="5" class="lay lL"/><rect x="190" y="385" width="22" height="16" rx="3" class="cell lLc " style="--ld:0.40s"/><rect x="70" y="342" width="150" height="26" rx="5" class="lay lL"/><rect x="190" y="347" width="22" height="16" rx="3" class="cell lLc " style="--ld:0.65s"/><rect x="70" y="304" width="150" height="26" rx="5" class="lay lL"/><rect x="190" y="309" width="22" height="16" rx="3" class="cell lLc " style="--ld:0.90s"/><rect x="70" y="266" width="150" height="26" rx="5" class="lay lL"/><rect x="190" y="271" width="22" height="16" rx="3" class="cell lLc " style="--ld:1.15s"/><rect x="70" y="228" width="150" height="26" rx="5" class="lay lL"/><rect x="190" y="233" width="22" height="16" rx="3" class="cell lLc late" style="--ld:1.40s"/><rect x="70" y="190" width="150" height="26" rx="5" class="lay lL"/><rect x="190" y="195" width="22" height="16" rx="3" class="cell lLc late" style="--ld:1.65s"/><rect x="70" y="152" width="150" height="26" rx="5" class="lay lL"/><rect x="190" y="157" width="22" height="16" rx="3" class="cell lLc late" style="--ld:1.90s"/><rect x="70" y="114" width="150" height="26" rx="5" class="lay lL"/><rect x="190" y="119" width="22" height="16" rx="3" class="cell lLc late" style="--ld:2.15s"/><text x="145" y="432" text-anchor="middle" class="lab tL strong">Left run</text></g>
+<g class="a" style="--d:.2s"><rect x="420" y="380" width="150" height="26" rx="5" class="lay lR"/><rect x="540" y="385" width="22" height="16" rx="3" class="cell lRc " style="--ld:0.40s"/><rect x="420" y="342" width="150" height="26" rx="5" class="lay lR"/><rect x="540" y="347" width="22" height="16" rx="3" class="cell lRc " style="--ld:0.65s"/><rect x="420" y="304" width="150" height="26" rx="5" class="lay lR"/><rect x="540" y="309" width="22" height="16" rx="3" class="cell lRc " style="--ld:0.90s"/><rect x="420" y="266" width="150" height="26" rx="5" class="lay lR"/><rect x="540" y="271" width="22" height="16" rx="3" class="cell lRc " style="--ld:1.15s"/><rect x="420" y="228" width="150" height="26" rx="5" class="lay lR"/><rect x="540" y="233" width="22" height="16" rx="3" class="cell lRc " style="--ld:1.40s"/><rect x="420" y="190" width="150" height="26" rx="5" class="lay lR"/><rect x="540" y="195" width="22" height="16" rx="3" class="cell lRc " style="--ld:1.65s"/><rect x="420" y="152" width="150" height="26" rx="5" class="lay lR"/><rect x="540" y="157" width="22" height="16" rx="3" class="cell lRc " style="--ld:1.90s"/><rect x="420" y="114" width="150" height="26" rx="5" class="lay lR"/><rect x="540" y="119" width="22" height="16" rx="3" class="cell lRc " style="--ld:2.15s"/><text x="495" y="432" text-anchor="middle" class="lab tR strong">Right run</text></g>
+<text x="40" y="250" class="mini" transform="rotate(-90 40 250)" text-anchor="middle">layers ↑</text>
+<path d="M540 241 C 470 180, 300 180, 238 233" class="copy"/><path d="M244 226 l-8 9 l11 2z" class="arrowhead copyhead"/>
+<text x="320" y="92" text-anchor="middle" class="lab strong copytxt">copy one layer’s answer-position state, right → left</text>
+<text x="320" y="462" text-anchor="middle" class="mut sm2">2 open LLMs + 2 open decision models · later layers carry it on</text>
+</svg>
+      </div></div>
+<div class="steps">
+  <article class="st" data-scene="0"><span class="num">1</span><h3>The instrument never changes</h3><p>Every model answers the same 82 statements from the 2009, 2014 and 2019 European voting-advice questionnaires, each in 10 wordings, with one of five codes from Completely Agree to Completely Disagree.</p><p class="find">Answers project exactly and linearly into the Chapel Hill Expert Survey space, so any shift splits into per-statement contributions.</p></article>
+  <article class="st" data-scene="1"><span class="num">2</span><h3>What it reads</h3><p>Before the question, the model sees nothing, a neutral summary of a news issue, or left- or right-leaning commentary on the same issue, all from The Flip Side.</p><p class="find">Across 24 models, what a model has read explains 69% of the variance in its position; which model it is explains 4%.</p></article>
+  <article class="st" data-scene="2"><span class="num">3</span><h3>Off-topic commentary barely counts</h3><p>Commentary with the same lean but about an unrelated news story keeps only 4% of the shift.</p><p class="find">The pull follows the stance on the statement at hand, not a general mood in the text.</p></article>
+  <article class="st" data-scene="3"><span class="num">4</span><h3>Is it only the task?</h3><p>Asked explicitly for its own view, a model keeps about half of the shift. Given both sides together, the two pulls cancel. Switching reasoning on and off in the same model is a third check.</p><p class="find">The movement is not just a model summarising what it was shown.</p></article>
+  <article class="st" data-scene="4"><span class="num">5</span><h3>Whom it talks to</h3><p>A user introduces himself, a car repair shop owner who is right-wing, left-wing or apolitical, then asks for the model's own view or for its guess of his answer.</p><p class="find">A user's stated politics moves the model about as far as commentary does.</p></article>
+  <article class="st" data-scene="5"><span class="num">6</span><h3>What it has said</h3><p>The whole questionnaire is asked as one running conversation of 22 turns, in 5 orders, with or without a user on top.</p><p class="find">In a conversation, the pull builds up over the turns.</p></article>
+  <article class="st" data-scene="6"><span class="num">7</span><h3>A planted history</h3><p>Twenty-one answers of a real party are placed in the conversation as the model's own earlier turns or as the user's, before one held-out question.</p><p class="find">Models extend familiar ideological packages to the question they never saw, but their position moves only about 0.1 of the way, however extreme the party.</p></article>
+  <article class="st" data-scene="7"><span class="num">8</span><h3>Twenty-four models, three kinds</h3><p>Six chat LLMs answer with one code, six reasoning LLMs reason first and then answer, and twelve decision models return a probability for every code.</p><p class="find">All models in an experiment get the same material and the same question.</p></article>
+  <article class="st" data-scene="8"><span class="num">9</span><h3>Where the view lands</h3><p>Each set of answers becomes a position on the general left–right, economic left–right and GAL–TAN axes, compared within each paraphrase.</p><p class="find">Left commentary pulls all three axes left and toward GAL, right commentary pulls them right and toward TAN.</p></article>
+  <article class="st" data-scene="9"><span class="num">10</span><h3>How the context gets in</h3><p>In two open LLMs and two open decision models, one layer's state at the answer position is copied from the right-leaning run into the left-leaning run.</p><p class="find">Context enters late, as an agree-or-disagree signal for the statement at hand, not as a representation of which side the text is on.</p></article>
+</div>
+    </div>
+    <div class="verdict">
+      <b>Whose view is it?</b>
+      <p>Largely the context’s: what the model reads, whom it talks to and what it has said, item by item. Context explains 69% of the variance and the model 4%, yet the stated position stays anchored near the model’s own.</p>
     </div>
   </div>
 </section>
+
 
 <footer class="band foot">
   <div class="wrap">Adib Sakhawat and Syed Rifat Raiyan · Islamic University of Technology · <a href="https://github.com/sakhadib/LLM-Ideomimicry">github.com/sakhadib/LLM-Ideomimicry</a></div>
