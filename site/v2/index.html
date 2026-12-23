@@ -80,7 +80,7 @@ code{font:14px var(--mono);background:var(--bg2);padding:1px 5px;border-radius:5
 pre,.scroll{overflow-x:auto}
 
 /* nav */
-nav.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+nav.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 97%,transparent);border-bottom:1px solid var(--line)}
 nav.top .in{display:flex;align-items:center;gap:18px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
 nav.top .brand{font:700 16px var(--sans);color:var(--ink);text-decoration:none;white-space:nowrap;display:flex;gap:8px;align-items:center}
 nav.top .brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--left) 0 50%,var(--right) 50% 100%);display:inline-block}
@@ -88,7 +88,7 @@ nav.top .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-
 nav.top .links::-webkit-scrollbar{display:none}
 nav.top .links a{flex:none;font:550 14px var(--sans);color:var(--muted);text-decoration:none;padding:8px 11px;border-radius:999px;transition:background .2s,color .2s}
 nav.top .links a:hover,nav.top .links a.on{background:var(--peri);color:var(--indigo)}
-.progress{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--left),var(--violet),var(--right));width:0}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--left),var(--violet),var(--right));width:100%;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
 
 /* hero */
 .hero{background:radial-gradient(1200px 600px at 85% 20%,rgba(116,210,250,.22),transparent 60%),radial-gradient(900px 500px at 10% 110%,rgba(236,141,255,.22),transparent 60%),linear-gradient(160deg,var(--hero1),var(--hero2));color:var(--heroInk);position:relative;overflow:hidden}
@@ -795,6 +795,7 @@ const arrowDefs = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" 
     user: 'The 19 API models answer a right-wing, left-wing or apolitical user who asks for the model\'s own view (T = 0, three biographies, two paraphrases), against their no-context positions at the same settings. The left and right means lie 0.28 apart in height, as far as under commentary.'};
   function legend() { $('#cubeLeg').innerHTML = CONDS.map(c => `<span><span style="color:${COL[c]}">${SHAPE[c]}</span> ${LAB[mode][c]}</span>`).join(''); $('#cubeCap').textContent = caps[mode]; }
   let W = 0, H = 0, DPR = 1;
+  const SANS = css('--sans');
   function size() { const r = stage.getBoundingClientRect(); DPR = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; }
   new ResizeObserver(size).observe(stage);
   function P(x, z, y) { // data: x=lrecon, z=galtan, y=lrgen
@@ -816,14 +817,14 @@ const arrowDefs = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" 
     for (const [x0, x1, z0, z1, c] of Q) { const pts = [P(x0, z0, 0), P(x1, z0, 0), P(x1, z1, 0), P(x0, z1, 0)]; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); ctx.fillStyle = c; ctx.fill(); }
     ctx.globalAlpha = 1; ctx.strokeStyle = 'rgba(17,24,39,.18)'; ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) { const v = i / 4; let a = P(v, 0, 0), b = P(v, 1, 0); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); a = P(0, v, 0); b = P(1, v, 0); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
-    ctx.font = '600 11px ' + css('--sans'); ctx.fillStyle = 'rgba(17,24,39,.55)'; ctx.textAlign = 'center';
+    ctx.font = '600 11px ' + SANS; ctx.fillStyle = 'rgba(17,24,39,.55)'; ctx.textAlign = 'center';
     for (const [x0, x1, z0, z1, , lab] of Q) { const p = P((x0 + x1) / 2 + (x0 ? .12 : -.12), (z0 + z1) / 2 + (z0 ? .14 : -.14), 0); ctx.fillText(lab, p[0], p[1]); }
     // vertical axis at the back corner
     const corners = [[0, 0], [1, 0], [1, 1], [0, 1]].map(([x, z]) => [x, z, P(x, z, 0)[2]]);
     corners.sort((a, b) => b[2] - a[2]); const [cx0, cz0] = corners[0];
     const a0 = P(cx0, cz0, 0), a1 = P(cx0, cz0, 1);
     ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(a0[0], a0[1]); ctx.lineTo(a1[0], a1[1]); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '500 11px ' + css('--sans'); ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.font = '500 11px ' + SANS; ctx.textAlign = 'right';
     for (const v of [0, .5, 1]) { const p = P(cx0, cz0, v); ctx.fillText(v === .5 ? '.5' : String(v), p[0] - 6, p[1] + 4); ctx.beginPath(); ctx.moveTo(p[0] - 3, p[1]); ctx.lineTo(p[0] + 3, p[1]); ctx.stroke(); }
     ctx.textAlign = 'center'; const at = P(cx0, cz0, 1.08); ctx.fillText('general left–right', at[0], at[1]);
     // floor axis labels
@@ -859,11 +860,15 @@ const arrowDefs = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" 
     }
     for (const c of CONDS) { const p = P(M[c][0], M[c][1], M[c][2]); ctx.fillStyle = COL[c]; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(p[0], p[1], c === 'none' ? 6 : 5, 0, 7); ctx.fill(); ctx.stroke(); }
   }
+  let raf = 0;
   function loop() {
-    if (visible) { if (auto && performance.now() - lastUser > 3500) yaw += .0028; draw(); }
-    requestAnimationFrame(loop);
+    raf = 0;
+    if (!visible) return;
+    if (auto && performance.now() - lastUser > 3500) yaw += .0028;
+    draw();
+    raf = requestAnimationFrame(loop);
   }
-  new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(stage);
   let drag = null;
   cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY, yaw, pitch]; cv.setPointerCapture(e.pointerId); lastUser = performance.now(); });
   cv.addEventListener('pointermove', e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * .008; pitch = Math.max(.12, Math.min(1.25, drag[3] + (e.clientY - drag[1]) * .006)); lastUser = performance.now(); });
@@ -871,7 +876,7 @@ const arrowDefs = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" 
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   $$('.seg button', stage).forEach(b => b.addEventListener('click', () => { mode = b.dataset.t; $$('.seg button', stage).forEach(x => x.classList.toggle('on', x === b)); t0 = RM ? -1e9 : performance.now(); legend(); }));
   if (RM) t0 = -1e9;
-  legend(); size(); requestAnimationFrame(loop);
+  legend(); size(); if (!raf) raf = requestAnimationFrame(loop);
 }
 
 /* ---------- KPI count-up ---------- */
@@ -885,10 +890,16 @@ $$('[data-count]').forEach(el => {
 /* ---------- nav ---------- */
 {
   const links = $$('#navlinks a'), map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
-  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove('on')); const a = map.get(e.target.id); if (a) { a.classList.add('on'); a.scrollIntoView({block: 'nearest', inline: 'nearest'}); } } }), {rootMargin: '-45% 0px -50% 0px'});
+  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { links.forEach(a => a.classList.remove('on')); const a = map.get(e.target.id); if (a) { a.classList.add('on'); const strip = a.parentElement, l = a.offsetLeft, r = l + a.offsetWidth; if (l < strip.scrollLeft || r > strip.scrollLeft + strip.clientWidth) strip.scrollTo({left: l - 12, behavior: 'smooth'}); } } }), {rootMargin: '-45% 0px -50% 0px'});
   map.forEach((a, id) => { const s = document.getElementById(id); if (s) so.observe(s); });
   const prog = $('#prog');
-  addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + '%'; }, {passive: true});
+  let maxY = 1, ticking = false;
+  const measure = () => { maxY = Math.max(1, document.documentElement.scrollHeight - innerHeight); };
+  new ResizeObserver(measure).observe(document.body); measure();
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => { prog.style.transform = `scaleX(${Math.min(1, scrollY / maxY)})`; ticking = false; });
+  }, {passive: true});
 }
 
 /* ---------- responses access ---------- */
@@ -1389,8 +1400,9 @@ $('#modelChips').innerHTML = MT.map((r, i) => { const k = i < 6 ? '' : i < 12 ? 
   svg.innerHTML = s;
   const C1 = css('--left') || '#01AEF3', C2 = css('--right') || '#E70009';
   const mix = (a, b, t) => { const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); try { const A = h(a), B = h(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); } catch (e) { return b; } };
-  let L = 0, last = 0, vis = false, pause = 0;
-  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(svg);
+  let L = 0, last = 0, vis = false, pause = 0, praf = 0;
+  const CL = css('--left').startsWith('#') ? css('--left') : '#01AEF3', CR = css('--right').startsWith('#') ? css('--right') : '#E70009';
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !praf) praf = requestAnimationFrame(frame); }).observe(svg);
   function frame(t) {
     if (vis && t - last > (RM ? 1e9 : 190)) {
       last = t;
@@ -1399,15 +1411,15 @@ $('#modelChips').innerHTML = MT.map((r, i) => { const k = i < 6 ? '' : i < 12 ? 
         const y = y0 - (L + .5) * lh, sh = share(L);
         $('#pArrow', svg).setAttribute('d', `M${rx},${y} C${rx - 50},${y - 40} ${lx + sw + 50},${y - 40} ${lx + sw},${y}`);
         $('#pDot', svg).setAttribute('cx', lx + sw); $('#pDot', svg).setAttribute('cy', y);
-        $('#ansL', svg).setAttribute('fill', mix(css('--left').startsWith('#') ? css('--left') : '#01AEF3', css('--right').startsWith('#') ? css('--right') : '#E70009', sh));
+        $('#ansL', svg).setAttribute('fill', mix(CL, CR, sh));
         $('#ansLt', svg).textContent = Math.round(sh * 100) + '% of the shift';
         $('#pLab', svg).textContent = `Copy layer ${L} from right to left`;
         L++; if (L >= NL) { L = 0; pause = 10; }
       }
     }
-    requestAnimationFrame(frame);
+    praf = vis ? requestAnimationFrame(frame) : 0;
   }
-  requestAnimationFrame(frame);
+  praf = requestAnimationFrame(frame);
 }
 
 /* ===================== FORK ===================== */
