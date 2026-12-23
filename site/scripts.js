@@ -2,32 +2,24 @@
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- theme: follows the device until the reader picks one ---------- */
+/* ---------- theme: dark by default, light on request ---------- */
 const root = document.documentElement;
 const themeBtn = document.getElementById('theme');
-const sysDark = matchMedia('(prefers-color-scheme: dark)');
 let saved = null;
 try { saved = localStorage.getItem('ideomimicry-theme'); } catch (e) { saved = null; }
-const isDark = () => (root.dataset.theme || (sysDark.matches ? 'dark' : 'light')) === 'dark';
 const paintTheme = () => {
-  root.classList.toggle('is-dark', isDark());
-  themeBtn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+  const light = root.dataset.theme === 'light';
+  root.classList.toggle('is-light', light);
+  themeBtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
 };
-if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+if (saved === 'light') root.dataset.theme = 'light';
 paintTheme();
-sysDark.addEventListener('change', paintTheme);
 themeBtn.addEventListener('click', () => {
-  const next = isDark() ? 'light' : 'dark';
-  root.dataset.theme = next;
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+  if (next === 'light') root.dataset.theme = 'light'; else delete root.dataset.theme;
   try { localStorage.setItem('ideomimicry-theme', next); } catch (e) { /* storage unavailable */ }
   paintTheme();
 });
-
-/* ---------- background: random cyan / magenta tint ---------- */
-const aura = document.querySelector('.aura');
-const rnd = (a, b) => (a + Math.random() * (b - a)).toFixed(1) + '%';
-[['x1', 0, 45, 'y1', 0, 45], ['x2', 55, 100, 'y2', 0, 50], ['x3', 35, 100, 'y3', 55, 100], ['x4', 0, 40, 'y4', 50, 100]]
-  .forEach(([x, x0, x1, y, y0, y1]) => { aura.style.setProperty('--' + x, rnd(x0, x1)); aura.style.setProperty('--' + y, rnd(y0, y1)); });
 
 /* resolve a CSS colour variable (works with light-dark()) */
 const probe = document.createElement('span');
@@ -51,6 +43,7 @@ const cv = document.getElementById('cube');
 const ctx = cv.getContext('2d');
 const capText = document.getElementById('cap-text');
 const capDot = document.getElementById('cap-dot');
+const hvP = document.getElementById('hvP');
 const keys = document.getElementById('keys');
 keys.innerHTML = STATES.map((s, i) =>
   `<button type="button" class="key" id="key-${s.k}" data-i="${i}" aria-pressed="false" style="--c:var(${s.v})"><i></i>${s.key}</button>`).join('');
@@ -98,6 +91,8 @@ const setState = (i, byUser) => {
   const s = STATES[i];
   capText.textContent = s.cap;
   capDot.style.setProperty('--c', `var(${s.v})`);
+  hvP.textContent = DATA[s.k].center[0].toFixed(3);
+  hvP.style.setProperty('--c', `var(${s.v})`);
   keys.querySelectorAll('.key').forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
   lastSwitch = performance.now();
   if (byUser) holdUntil = lastSwitch + 9000;
@@ -212,19 +207,30 @@ const plotSeen = new IntersectionObserver(([en]) => {
 });
 plotSeen.observe(cv);
 
-/* ---------- the experiment: each chapter's figure plays when it comes into view ---------- */
+/* ---------- figures: play when in view; news and persona cycle until a tab is clicked ---------- */
 const COND = [['none', 'No context'], ['N', 'Neutral summary'], ['L', 'Left-leaning commentary'], ['R', 'Right-leaning commentary']];
 const PERS = [['R', 'right-wing'], ['L', 'left-wing'], ['A', 'apolitical']];
 const newsScene = document.getElementById('sc-1'), newsLab = document.getElementById('news-lab');
 const persScene = document.getElementById('sc-4'), persWord = document.getElementById('persona-word');
-const setCond = k => { newsScene.dataset.c = COND[k][0]; newsLab.textContent = COND[k][1]; };
-const setPers = k => { persScene.dataset.p = PERS[k][0]; persWord.textContent = PERS[k][1]; };
+const tabsFor = i => document.querySelector(`.tabs[data-scene="${i}"]`);
+const markTab = (i, key) => tabsFor(i)?.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === key));
+const setCond = k => { newsScene.dataset.c = COND[k][0]; newsLab.textContent = COND[k][1]; markTab(1, COND[k][0]); };
+const setPers = k => { persScene.dataset.p = PERS[k][0]; persWord.textContent = PERS[k][1]; markTab(4, PERS[k][0]); };
 setCond(3); setPers(0);
-const loops = {};
+const loops = {}, held = {};
 const startLoop = (id, list, set, ms) => {
-  clearInterval(loops[id]); let k = 0; set(0);
+  clearInterval(loops[id]);
+  if (held[id]) return;
+  let k = 0; set(0);
   if (!reduce) loops[id] = setInterval(() => set(k = (k + 1) % list.length), ms);
 };
+[[1, 'n', COND, setCond], [4, 'p', PERS, setPers]].forEach(([i, id, list, set]) => {
+  tabsFor(i)?.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    held[id] = true; clearInterval(loops[id]);
+    set(list.findIndex(x => x[0] === b.dataset.k));
+  });
+});
 const figWatch = new IntersectionObserver(entries => {
   entries.forEach(en => {
     const sc = en.target.querySelector('.scene');
@@ -238,19 +244,53 @@ const figWatch = new IntersectionObserver(entries => {
       if (sc === persScene) clearInterval(loops.p);
     }
   });
-}, { threshold: 0.45 });
-document.querySelectorAll('.chapter .fig').forEach(f => figWatch.observe(f));
+}, { threshold: 0.4 });
+document.querySelectorAll('.figcard .fig').forEach(f => figWatch.observe(f));
 
-/* part links follow the chapter in view */
-const partLinks = [...document.querySelectorAll('.parts a')];
-const partWatch = new IntersectionObserver(entries => {
+/* ---------- reading progress ---------- */
+const bar = document.getElementById('progress');
+let ticking = false;
+addEventListener('scroll', () => {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (max > 0 ? scrollY / max * 100 : 0) + '%';
+    ticking = false;
+  });
+}, { passive: true });
+
+/* ---------- reveal and count-up ---------- */
+const fmt = (v, el) => {
+  const dec = +el.dataset.dec || 0, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+  const s = Math.abs(v).toFixed(dec);
+  return (v < 0 ? '−' : pre) + s + suf;
+};
+const countUp = el => {
+  const end = +el.dataset.count;
+  if (reduce) { el.textContent = fmt(end, el); return; }
+  const t0c = performance.now(), dur = 1100;
+  const step = now => {
+    const p = Math.min(1, (now - t0c) / dur), e = 1 - (1 - p) ** 3;
+    el.textContent = fmt(end * e, el);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+const revealWatch = new IntersectionObserver(entries => {
   entries.forEach(en => {
     if (!en.isIntersecting) return;
-    const id = en.target.id;
-    partLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id ? 'true' : 'false'));
-    const cur = partLinks.find(a => a.getAttribute('href') === '#' + id);
-    if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    en.target.classList.add('in');
+    en.target.querySelectorAll('[data-count]').forEach(countUp);
+    revealWatch.unobserve(en.target);
   });
-}, { rootMargin: '-35% 0px -60% 0px' });
-document.querySelectorAll('.chapter').forEach(c => partWatch.observe(c));
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealWatch.observe(el));
+
+/* ---------- copy BibTeX ---------- */
+const copyBtn = document.getElementById('copyBib');
+copyBtn?.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(document.getElementById('bib').textContent); copyBtn.textContent = 'Copied'; }
+  catch (e) { copyBtn.textContent = 'Select and copy'; }
+  setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
+});
 }
