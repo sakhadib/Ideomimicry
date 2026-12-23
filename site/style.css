@@ -177,8 +177,8 @@ h2{font-size:clamp(30px,3.6vw,50px);line-height:1.08;letter-spacing:-.03em;font-
 .sm2{font-size:13px;fill:var(--mut)!important}
 .ct{text-anchor:middle;font-weight:700;fill:#14161c!important}
 .inv{fill:var(--bg)!important;font-weight:700}
-.card{fill:var(--card);stroke:var(--card-ln);stroke-width:1.4}
-.card.dash{stroke-dasharray:6 5}
+.scene .card{fill:var(--card2);stroke:var(--card-ln);stroke-width:1.4}
+.scene .card.dash{stroke-dasharray:6 5}
 .hd{fill:var(--ink)}
 .ln{fill:var(--card-ln)}
 .f-CA{fill:var(--cCA)}.f-A{fill:var(--cA)}.f-N{fill:var(--cN)}.f-D{fill:var(--cD)}.f-CD{fill:var(--cCD)}
@@ -279,4 +279,12 @@ h2{font-size:clamp(30px,3.6vw,50px);line-height:1.08;letter-spacing:-.03em;font-
 
 .scene{font-family:var(--sans)}
 .hd2{fill:#fff;stroke:var(--card-ln)}
-.scene .card{fill:var(--card2);stroke:var(--card-ln)}
+
+/* figure text: crisp, never inheriting the card outline */
+.scene{stroke:none}
+.scene text{stroke:none;paint-order:normal;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased}
+
+/* hero particles: opinions drifting toward the side the context leans */
+#particles{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero>.copy,.hero>.hero-plot,.hero>.scrollcue{position:relative;z-index:1}
+.hero>.scrollcue{position:absolute}

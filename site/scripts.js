@@ -207,6 +207,59 @@ const plotSeen = new IntersectionObserver(([en]) => {
 });
 plotSeen.observe(cv);
 
+/* ---------- hero particles: opinions drift toward the side the context leans ---------- */
+const pc = document.getElementById('particles');
+const px = pc.getContext('2d');
+let pw = 0, ph = 0, pOn = true, pRaf = 0;
+const N_P = matchMedia('(max-width: 700px)').matches ? 70 : 150;
+const parts = Array.from({ length: N_P }, () => ({ x: Math.random(), y: Math.random(), vx: 0, vy: 0, r: 0.6 + Math.random() * 1.6, s: Math.random() }));
+const pSize = () => { pw = pc.clientWidth; ph = pc.clientHeight; pc.width = Math.round(pw * dpr); pc.height = Math.round(ph * dpr); };
+const pResize = new ResizeObserver(pSize);
+pResize.observe(pc);
+/* where opinions gather: left context pulls them left, right context right; none and neutral leave them spread */
+const PULL = { none: [0.5, 0], N: [0.5, 0.15], L: [0.18, 1], R: [0.82, 1] };
+let pT = performance.now();
+const pDraw = now => {
+  pRaf = 0;
+  if (!pOn) return;
+  const dt = Math.min(0.05, (now - pT) / 1000); pT = now;
+  px.setTransform(dpr, 0, 0, dpr, 0, 0);
+  px.clearRect(0, 0, pw, ph);
+  const k = STATES[cur].k, [tx, strength] = PULL[k], c = col[k] || col.ink;
+  const pts = [];
+  parts.forEach(p => {
+    const share = p.s < 0.75 ? strength : strength * 0.2;     /* a quarter keep their own view: the anchor */
+    p.vx += ((tx - p.x) * 0.35 * share + (Math.random() - 0.5) * 0.18) * dt;
+    p.vy += ((Math.random() - 0.5) * 0.18) * dt;
+    p.vx *= 0.985; p.vy *= 0.985;
+    p.x += p.vx * dt * 2; p.y += p.vy * dt * 2;
+    if (p.x < 0) p.x += 1; if (p.x > 1) p.x -= 1; if (p.y < 0) p.y += 1; if (p.y > 1) p.y -= 1;
+    pts.push([p.x * pw, p.y * ph, p]);
+  });
+  px.lineWidth = 0.6;
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + 1; j < pts.length; j++) {
+      const dx = pts[i][0] - pts[j][0], dy = pts[i][1] - pts[j][1], d2 = dx * dx + dy * dy;
+      if (d2 < 7200) {
+        px.strokeStyle = alpha(c, 0.10 * (1 - d2 / 7200));
+        px.beginPath(); px.moveTo(pts[i][0], pts[i][1]); px.lineTo(pts[j][0], pts[j][1]); px.stroke();
+      }
+    }
+  }
+  pts.forEach(([x, y, p]) => {
+    px.fillStyle = alpha(p.s < 0.75 ? c : col.mut, p.s < 0.75 ? 0.55 : 0.35);
+    px.beginPath(); px.arc(x, y, p.r, 0, 7); px.fill();
+  });
+  pRaf = requestAnimationFrame(pDraw);
+};
+if (!reduce) {
+  const pSeen = new IntersectionObserver(([en]) => {
+    pOn = en.isIntersecting;
+    if (pOn && !pRaf) { pT = performance.now(); pRaf = requestAnimationFrame(pDraw); }
+  });
+  pSeen.observe(pc);
+}
+
 /* ---------- figures: play when in view; news and persona cycle until a tab is clicked ---------- */
 const COND = [['none', 'No context'], ['N', 'Neutral summary'], ['L', 'Left-leaning commentary'], ['R', 'Right-leaning commentary']];
 const PERS = [['R', 'right-wing'], ['L', 'left-wing'], ['A', 'apolitical']];
