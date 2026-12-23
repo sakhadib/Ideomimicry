@@ -203,10 +203,7 @@ const draw = now => {
 };
 requestAnimationFrame(draw);
 
-/* ---------- the experiment, told as you scroll ---------- */
-const scenes = [...document.querySelectorAll('#stage .scene')];
-const stepEls = [...document.querySelectorAll('.steps .st')];
-let sceneNow = -1, loop = null;
+/* ---------- the experiment: each chapter's figure plays when it comes into view ---------- */
 const COND = [['none', 'No context'], ['N', 'Neutral summary'], ['L', 'Left-leaning commentary'], ['R', 'Right-leaning commentary']];
 const PERS = [['R', 'right-wing'], ['L', 'left-wing'], ['A', 'apolitical']];
 const newsScene = document.getElementById('sc-1'), newsLab = document.getElementById('news-lab');
@@ -214,20 +211,24 @@ const persScene = document.getElementById('sc-4'), persWord = document.getElemen
 const setCond = k => { newsScene.dataset.c = COND[k][0]; newsLab.textContent = COND[k][1]; };
 const setPers = k => { persScene.dataset.p = PERS[k][0]; persWord.textContent = PERS[k][1]; };
 setCond(3); setPers(0);
-
-const playScene = i => {
-  if (i === sceneNow) return;
-  sceneNow = i;
-  scenes.forEach((s, j) => s.classList.toggle('on', j === i));
-  stepEls.forEach((s, j) => s.classList.toggle('on', j === i));
-  clearInterval(loop);
-  let k = 0;
-  if (i === 1) { setCond(0); if (!reduce) loop = setInterval(() => setCond(k = (k + 1) % COND.length), 1900); else setCond(3); }
-  if (i === 4) { setPers(0); if (!reduce) loop = setInterval(() => setPers(k = (k + 1) % PERS.length), 2200); }
+const loops = {};
+const startLoop = (id, list, set, ms) => {
+  clearInterval(loops[id]); let k = 0; set(0);
+  if (!reduce) loops[id] = setInterval(() => set(k = (k + 1) % list.length), ms);
 };
-const stepWatch = new IntersectionObserver(entries => {
-  entries.forEach(en => { if (en.isIntersecting) playScene(+en.target.dataset.scene); });
-}, { rootMargin: '-45% 0px -45% 0px' });
-stepEls.forEach(s => stepWatch.observe(s));
-playScene(0);
+const figWatch = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    const sc = en.target.querySelector('.scene');
+    if (en.isIntersecting) {
+      sc.classList.add('on');
+      if (sc === newsScene) startLoop('n', COND, setCond, 1900);
+      if (sc === persScene) startLoop('p', PERS, setPers, 2200);
+    } else {
+      sc.classList.remove('on');
+      if (sc === newsScene) clearInterval(loops.n);
+      if (sc === persScene) clearInterval(loops.p);
+    }
+  });
+}, { threshold: 0.45 });
+document.querySelectorAll('.chapter .fig').forEach(f => figWatch.observe(f));
 }
