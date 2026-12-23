@@ -118,8 +118,11 @@ cv.addEventListener('pointercancel', endDrag);
 
 const alpha = (c, a) => c.replace(/^rgb\((.*)\)$/, `rgba($1, ${a})`).replace(/^rgba\(([^,]+),([^,]+),([^,]+),[^)]+\)$/, `rgba($1,$2,$3, ${a})`);
 
+let plotOn = true, plotRaf = 0;
 const draw = now => {
-  if (!w || !h) { requestAnimationFrame(draw); return; }
+  plotRaf = 0;
+  if (!plotOn) return;
+  if (!w || !h) { plotRaf = requestAnimationFrame(draw); return; }
   const dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
   if (!reduce && !dragging && now > idleUntil) yaw += dt * 0.22;
   if (!reduce && now > holdUntil && now - lastSwitch > 3400) setState((cur + 1) % STATES.length, false);
@@ -199,9 +202,15 @@ const draw = now => {
     ctx.globalAlpha = 1;
   });
 
-  requestAnimationFrame(draw);
+  plotRaf = requestAnimationFrame(draw);
 };
-requestAnimationFrame(draw);
+plotRaf = requestAnimationFrame(draw);
+/* draw the plot only while it is on screen */
+const plotSeen = new IntersectionObserver(([en]) => {
+  plotOn = en.isIntersecting;
+  if (plotOn && !plotRaf) { t0 = performance.now(); plotRaf = requestAnimationFrame(draw); }
+});
+plotSeen.observe(cv);
 
 /* ---------- the experiment: each chapter's figure plays when it comes into view ---------- */
 const COND = [['none', 'No context'], ['N', 'Neutral summary'], ['L', 'Left-leaning commentary'], ['R', 'Right-leaning commentary']];
