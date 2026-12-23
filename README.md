@@ -1,6 +1,6 @@
-# LLM-Ideomimicry
+# Ideomimicry
 
-Data, code and results for *LLM-Ideomimicry: Language Models Take the Political Stance of What They Read and Whom They Talk To* (Adib Sakhawat and Syed Rifat Raiyan).
+Data, code and results for *Ideomimicry: Language Models Adopt the Political Stance of What They Read and Whom They Talk To* (Adib Sakhawat and Syed Rifat Raiyan).
 
 When a language model states a political view, whose view is it: the model's own, or that of the text it reads, the user it talks to, and the conversation it is in?
 
