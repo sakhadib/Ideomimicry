@@ -121,6 +121,24 @@ nav.top .links a:hover,nav.top .links a.on{background:var(--peri);color:var(--in
 .stage canvas:active{cursor:grabbing}
 .stage .seg{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:6px;flex-wrap:wrap}
 .stage .leg{position:absolute;left:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px 14px;font:550 12.5px var(--sans);color:#fff}
+.anno-arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke-width:1.6}
+.anno-arrows .nolab{fill:#fff;stroke:none;font:italic 400 14px var(--math);opacity:.9}
+.anno{position:absolute;top:58px;left:0;right:0;display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .5s}
+.anno.on{opacity:1}
+.fscard{background:#fff;border-radius:8px;padding:8px 10px 10px;box-shadow:0 6px 18px rgba(0,0,0,.25);width:min(46%,240px)}
+.fslogo{display:block;height:18px;width:auto;margin-bottom:6px}
+.fscols{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #E5E7EB;padding-top:6px}
+.fscols>div{display:flex;flex-direction:column;gap:4px;padding:4px 6px;border-radius:4px}
+.fscols>div:first-child{background:#EAF7FE}.fscols>div:last-child{background:#FDECEE}
+.fscols b{font:400 13px var(--math)}.fscols .tl{color:#0B8FD0}.fscols .tr{color:#D7263D}
+.fscols i{display:block;height:2px;border-radius:1px}
+.fscols>div:first-child i{background:#38C6FF}.fscols>div:last-child i{background:#FF4B55}
+.fscols i:nth-of-type(2){width:85%}.fscols i:nth-of-type(4){width:65%}
+.anno.bubbles{justify-content:space-between;padding:0 14px;gap:12px}
+.bub{position:relative;max-width:44%;padding:7px 10px;border-radius:8px;font:400 14px/1.3 var(--math);background:#fff;color:#111827}
+.bub::after{content:"";position:absolute;bottom:-7px;left:22px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.bub.bl{border:1.5px solid #38C6FF;background:#EAF7FE}.bub.bl::after{border-top-color:#38C6FF}
+.bub.br{border:1.5px solid #FF4B55;background:#FDECEE;margin-left:auto}.bub.br::after{border-top-color:#FF4B55;left:auto;right:22px}
 .stage .hint{position:absolute;right:14px;bottom:12px;font:500 12px var(--sans);opacity:.7}
 .seg button{font:600 13px var(--sans);color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:8px 13px;min-height:36px;cursor:pointer}
 .seg button.on{background:#fff;color:#211CBF}
@@ -324,6 +342,14 @@ footer a{color:#fff}
         <div class="seg" role="group" aria-label="Context source">
           <button class="on" data-t="comm" id="tComm">What they read</button>
           <button data-t="user" id="tUser">Whom they talk to</button>
+        </div>
+        <svg class="anno-arrows" id="annoArrows" aria-hidden="true"></svg>
+        <div class="anno" data-t="comm" aria-hidden="true">
+          <div class="fscard"><img id="annoLogo" alt="" class="fslogo"><div class="fscols"><div data-a="L"><b class="tl">left</b><i></i><i></i><i></i><i></i></div><div data-a="R"><b class="tr">right</b><i></i><i></i><i></i><i></i></div></div></div>
+        </div>
+        <div class="anno bubbles" data-t="user" aria-hidden="true">
+          <div class="bub bl" data-a="L">I am firmly on the left.</div>
+          <div class="bub br" data-a="R">I am a conservative through and through.</div>
         </div>
         <div class="leg" id="cubeLeg"></div>
         <div class="hint">Drag to rotate</div>
@@ -811,7 +837,7 @@ const arrowDefs = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" 
   const COL = {none: '#D9DCE3', N: '#5FD594', L: '#38C6FF', R: '#FF4B55'};
   const LAB = {comm: {none: 'No context', N: 'Neutral summary', L: 'Left-leaning', R: 'Right-leaning'}, user: {none: 'No context', N: 'Apolitical user', L: 'Left-wing user', R: 'Right-wing user'}};
   const SHAPE = {none: '●', N: '■', L: '▼', R: '▲'};
-  let mode = 'comm', yaw = -0.72, pitch = 0.5, grow = 0, t0 = performance.now(), auto = !RM, lastUser = 0, visible = true;
+  let mode = 'comm', yaw = 0, pitch = 0.52, grow = 0, t0 = performance.now(), auto = !RM, lastUser = 0, visible = true;
   const caps = {
     comm: 'Each hull encloses the central 90% of model positions in one context; thick arrows link the means. The floor is the political compass (GAL–TAN: libertarian to authoritarian); height is general left–right (0 to 1). All 24 models read a newsletter\'s left- or right-leaning commentary. On the 19 models that also answer a user, the means in left and right contexts lie 0.28 apart in height with commentary and 0.28 with a user.',
     user: 'The 19 API models answer a right-wing, left-wing or apolitical user who asks for the model\'s own view (T = 0, three biographies, two paraphrases), against their no-context positions at the same settings. The left and right means lie 0.28 apart in height, as far as under commentary.'};
@@ -821,12 +847,12 @@ const arrowDefs = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" 
   function size() { const r = stage.getBoundingClientRect(); DPR = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; }
   new ResizeObserver(size).observe(stage);
   function P(x, z, y) { // data: x=lrecon, z=galtan, y=lrgen
-    const X = x - .5, Z = z - .5, Y = y - .5;
+    const X = x - .5, Z = z - .5, Y = (y - .5) * 1.3;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     const xr = X * cy - Z * sy, zr = X * sy + Z * cy;
-    const yr = Y * cp - zr * sp, zz = Y * sp + zr * cp;
-    const s = Math.min(W, H) * .6, persp = 3.2 / (3.2 + zz);
-    return [W / 2 + xr * s * persp, H * .5 - yr * s * persp, zz];
+    const yr = Y * cp + zr * sp, zz = -Y * sp + zr * cp;   /* camera above the floor, looking down */
+    const s = Math.min(W, H) * .42, persp = 4 / (4 + zz);
+    return [W / 2 + xr * s * persp, H * (W < 520 ? .52 : .57) - yr * s * persp, zz];
   }
   const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
   function draw() {
@@ -886,8 +912,9 @@ const arrowDefs = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" 
   function loop() {
     raf = 0;
     if (!visible) return;
-    if (auto && performance.now() - lastUser > 3500) yaw += .0028;
-    draw();
+    if (auto && performance.now() - lastUser > 3500) yaw += .0016;
+    if (auto && performance.now() - lastSwitch > 5000 && performance.now() - lastUser > 3500) setMode(mode === 'comm' ? 'user' : 'comm');
+    draw(); annotate();
     raf = requestAnimationFrame(loop);
   }
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible && !raf) raf = requestAnimationFrame(loop); }).observe(stage);
@@ -896,9 +923,51 @@ const arrowDefs = (id, col) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" 
   cv.addEventListener('pointermove', e => { if (!drag) return; yaw = drag[2] + (e.clientX - drag[0]) * .008; lastUser = performance.now(); });
   const up = () => { drag = null; lastUser = performance.now(); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  $$('.seg button', stage).forEach(b => b.addEventListener('click', () => { mode = b.dataset.t; $$('.seg button', stage).forEach(x => x.classList.toggle('on', x === b)); t0 = RM ? -1e9 : performance.now(); legend(); }));
+  let lastSwitch = performance.now();
+  function setMode(m) {
+    mode = m; lastSwitch = performance.now();
+    $$('.seg button', stage).forEach(x => x.classList.toggle('on', x.dataset.t === m));
+    $$('.anno', stage).forEach(a => a.classList.toggle('on', a.dataset.t === m));
+    t0 = RM ? -1e9 : performance.now(); legend();
+  }
+  $$('.seg button', stage).forEach(b => b.addEventListener('click', () => { lastUser = performance.now(); setMode(b.dataset.t); }));
+  /* annotations: the cards stay upright; their arrows follow the rotating hulls */
+  const logo = $('#flipLogo'); if (logo) $('#annoLogo').src = logo.src;
+  const arrows = $('#annoArrows');
+  function topOf(c, a) {
+    /* the hull's highest visible point below the card, or else the point nearest the card */
+    const H3 = mode === 'comm' ? D.teaser_comm : D.teaser_user, h = H3[c], floor = a[1] + 28;
+    let best = null, near = null, nd = 1e9;
+    for (const v of h.v) {
+      const p = P(v[0], v[1], v[2]);
+      if (p[1] > floor && (!best || p[1] < best[1])) best = p;
+      const d = Math.hypot(p[0] - a[0], p[1] - a[1]); if (d < nd) { nd = d; near = p; }
+    }
+    return best || near;
+  }
+  function anchor(el) {
+    const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    /* speech bubbles: start at the tail; card columns: at their middle */
+    const x = el.classList.contains('bl') ? r.left + 29 : el.classList.contains('br') ? r.right - 29 : r.left + r.width / 2;
+    return [x - s.left, r.bottom - s.top + (el.classList.contains('bub') ? 6 : 0)];
+  }
+  function annotate() {
+    if (!W) return;
+    const on = $('.anno.on', stage); if (!on) return;
+    const aL0 = anchor(on.querySelector('[data-a=L]')), aR0 = anchor(on.querySelector('[data-a=R]'));
+    const L = topOf('L', aL0), R = topOf('R', aR0), N0 = P(...D[mode === 'comm' ? 'teaser_comm' : 'teaser_user'].none.mu.slice(0, 2), D[mode === 'comm' ? 'teaser_comm' : 'teaser_user'].none.mu[2]);
+    /* cards drift a little with the plot so the arrows stay short */
+    const mid = (L[0] + R[0]) / 2, shift = Math.max(-W * .12, Math.min(W * .12, (mid - W / 2) * .5));
+    on.style.transform = `translateX(${shift.toFixed(1)}px)`;
+    const aL = anchor(on.querySelector('[data-a=L]')), aR = anchor(on.querySelector('[data-a=R]'));
+    const curve = (a, b, col) => { const mx = (a[0] + b[0]) / 2 + (b[0] > a[0] ? 24 : -24), my = Math.min(a[1], b[1]) + Math.abs(b[1] - a[1]) * .35; return `<path d="M${a[0].toFixed(1)} ${(a[1] + 2).toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${b[0].toFixed(1)} ${(b[1] - 6).toFixed(1)}" stroke="${col}" marker-end="url(#ah-${col === COL.L ? 'L' : 'R'})"/>`; };
+    const nc = N0, lab = [nc[0] + 46, nc[1] + 26];
+    arrows.innerHTML = `<defs><marker id="ah-L" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="${COL.L}"/></marker><marker id="ah-R" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="${COL.R}"/></marker></defs>`
+      + curve(aL, L, COL.L) + curve(aR, R, COL.R)
+      + `<line x1="${(nc[0] + 7).toFixed(1)}" y1="${(nc[1] + 4).toFixed(1)}" x2="${(lab[0] - 4).toFixed(1)}" y2="${(lab[1] - 6).toFixed(1)}" stroke="rgba(255,255,255,.7)" stroke-width="1"/><text x="${lab[0].toFixed(1)}" y="${lab[1].toFixed(1)}" class="nolab">no</text><text x="${lab[0].toFixed(1)}" y="${(lab[1] + 15).toFixed(1)}" class="nolab">context</text>`;
+  }
   if (RM) t0 = -1e9;
-  legend(); size(); if (!raf) raf = requestAnimationFrame(loop);
+  setMode('comm'); size(); if (!raf) raf = requestAnimationFrame(loop);
 }
 
 /* ---------- KPI count-up ---------- */
